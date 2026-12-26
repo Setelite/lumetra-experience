@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ead1b7">
+<meta name="description" content="LUMETRA — концептуальный иммерсивный сайт о рождении ювелирного украшения.">
+<title>LUMETRA — Искусство принимать форму</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/start.webp" as="image" media="(min-width: 761px)">
+<link rel="preload" href="assets/start-mobile.webp" as="image" media="(max-width: 760px)">
+<link rel="preload" href="assets/ring.webp" as="image">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=4" defer></script>
+</head>
+<body>
+<header class="header" id="header">
+  <a class="brand" href="#top" aria-label="LUMETRA, на главную">LUMETRA<span>✦</span></a>
+  <nav aria-label="Главное меню"><a href="#story">История</a><a href="#collection">Коллекция</a><a class="nav-cta" href="#piece">Открыть украшение <span aria-hidden="true">↗</span></a></nav>
+  <a class="mobile-link" href="#piece">Украшение <span aria-hidden="true">↗</span></a>
+</header>
+<main id="top">
+  <section class="sequence" id="story" aria-label="Рождение украшения">
+    <div class="scene" id="scene">
+      <div class="visual" id="visual"><canvas id="motion" aria-hidden="true"></canvas></div>
+      <div class="hero-copy" id="intro">
+        <h1>Искусство <br>принимать<br><em>форму.</em></h1>
+        <p>Из текучего золота — в украшение, которое невозможно повторить.</p>
+      </div>
+      <div class="hero-copy after" id="outro" aria-hidden="true" inert>
+        <p class="eyebrow">AUREA · ПЕРВОЕ УКРАШЕНИЕ</p>
+        <h2>Золото. <br>Свет.<br><em>Характер.</em></h2>
+        <a class="primary" href="#collection">Открыть коллекцию <span>↗</span></a>
+      </div>
+      <div class="scroll-cue" id="cue"><span class="mouse" aria-hidden="true"></span><span>Листайте, чтобы увидеть рождение</span></div>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <span class="stage-label" id="stage-label" aria-hidden="true">01 / 02</span>
+    </div>
+  </section>
+  <section class="manifesto" id="collection">
+    <div class="manifesto-inner">
+      <div class="manifesto-ring" id="ring-target" role="img" aria-label="Скульптурное кольцо AUREA">
+        <div class="ring-shadow" aria-hidden="true"></div>
+        <img class="ring-fallback" src="assets/ring.webp" width="1916" height="1080" alt="">
+        <canvas id="landed-ring" width="710" height="678" aria-hidden="true"></canvas>
+      </div>
+      <div class="manifesto-copy">
+        <p class="eyebrow">КОЛЛЕКЦИЯ AUREA</p>
+        <h2>Не просто<br>украшение.<br><em>Отражение вас.</em></h2>
+        <p>Пластичная линия, застывшая в золоте. Скульптурная форма, в которой каждый изгиб ловит свет. AUREA — наш взгляд на ювелирное искусство без лишних деталей.</p>
+        <a href="#piece" class="manifesto-link">Рассмотреть детали <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="piece reveal" id="piece">
+    <div class="piece-image" id="piece-image" data-view="whole">
+      <img src="assets/ring.webp" width="1916" height="1080" alt="Скульптурное золотое кольцо AUREA с овальным прозрачным камнем" loading="lazy">
+      <div class="image-caption">AUREA — I</div>
+      <div class="view-tabs" role="group" aria-label="Ракурс украшения">
+        <button type="button" data-view="whole" aria-pressed="true">Общий вид</button>
+        <button type="button" data-view="stone" aria-pressed="false">Камень</button>
+        <button type="button" data-view="gold" aria-pressed="false">Форма</button>
+      </div>
+    </div>
+    <div class="piece-content">
+      <p class="eyebrow">AUREA / I</p>
+      <h2>Свет,<br>который <em>остаётся.</em></h2>
+      <p>Свободный изгиб золотой ленты обрамляет овальный камень. Познакомьтесь с деталями и подберите размер в интерактивном демонстраторе.</p>
+      <div class="spec"><span>Материал концепта</span><strong>Жёлтое золото</strong></div>
+      <div class="spec"><span>Огранка</span><strong>Овал</strong></div>
+      <button class="primary" id="size-open" type="button">Подобрать размер <span>↗</span></button>
+    </div>
+  </section>
+  <section class="closing reveal">
+    <p class="eyebrow">LUMETRA</p>
+    <h2>Форма рождается.<br><em>Характер остаётся.</em></h2>
+    <a href="#story" class="replay">Смотреть трансформацию снова <span>↑</span></a>
+  </section>
+</main>
+<canvas id="flight-ring" width="710" height="678" aria-hidden="true"></canvas>
+<footer><a href="#top" class="brand">LUMETRA<span>✦</span></a><p>Демонстрационный концепт · <a href="https://gornostaevmarketing.ru/">Gornostaev · Studio</a></p><a href="#top">Наверх ↑</a></footer>
+<dialog id="size-dialog">
+  <div class="dialog-head"><p class="eyebrow">AUREA / I</p><button id="size-close" type="button" aria-label="Закрыть">×</button></div>
+  <h2>Ваш размер</h2>
+  <p>Выберите внутренний диаметр кольца в миллиметрах.</p>
+  <div class="sizes" role="group" aria-label="Размер кольца">
+    <button type="button" data-size="16">16</button><button type="button" data-size="16.5">16,5</button><button type="button" data-size="17">17</button><button type="button" data-size="17.5">17,5</button><button type="button" data-size="18">18</button><button type="button" data-size="18.5">18,5</button>
+  </div>
+  <button id="size-confirm" type="button" class="primary" disabled>Подтвердить <span>↗</span></button><p class="demo-note" id="size-status" role="status">Демонстрация выбора. Реальная покупка недоступна.</p>
+</dialog>
+</body>
+</html>
