@@ -39,3 +39,12 @@
 .ring-ready.ring-before-flight .ring-shadow,.ring-ready.ring-in-flight .ring-shadow{opacity:0}
 #flight-ring.active{visibility:visible;opacity:1!important}
 @media(prefers-reduced-motion:reduce){.ring-ready.ring-before-flight #landed-ring{visibility:visible}}
+
+/* Native scrolling and transform-only flight; no glass blur on mobile. */
+#flight-ring{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+#motion{backface-visibility:hidden}
+@media(max-width:760px){
+ .header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:#faf5ec}
+ .scroll-cue,.ring-shadow{transition:none}
+ .hero-copy{will-change:opacity}
+}
