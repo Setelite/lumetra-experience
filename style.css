@@ -48,3 +48,7 @@
  .scroll-cue,.ring-shadow{transition:none}
  .hero-copy{will-change:opacity}
 }
+
+/* Landed ring is native document content, not a fixed scrolling overlay. */
+#landed-ring{transform:none;will-change:auto;backface-visibility:hidden}
+.ring-ready:not(.ring-in-flight):not(.ring-before-flight) #landed-ring{visibility:visible}

@@ -100,19 +100,18 @@ function moveRing(p){
   // The last frame is exactly aligned with the cutout; the cutout stays
   // fully opaque and stationary during the background-only handoff.
   const detached=enabled&&p>=.94;
-  const followsDestination=dest.top<H+48&&dest.top+dest.height>-48;
-  const inFlight=detached&&(t<1||followsDestination);
+  // At the exact landing point, stop tracking scroll with a fixed layer.
+  // The matching canvas in the collection then moves natively with the text.
+  const inFlight=detached&&t<1;
   document.documentElement.classList.toggle("ring-in-flight",inFlight);
   document.documentElement.classList.toggle("ring-before-flight",enabled&&!detached);
   flight.classList.toggle("active",inFlight);
   visual.style.opacity=detached?String(1-clamp((p-.94)/.06)):"1";
-  landingShadow.style.opacity=enabled&&!detached?"0":String(.8*smooth(clamp((t-.7)/.3)));
+  landingShadow.style.opacity=enabled&&!detached?"0":(inFlight?"0":".8");
   if(!inFlight)return;
   const q=smooth(t);
-  // After reaching the destination, keep the same canvas visible and follow
-  // the real block coordinates. No replacement or crossfade of the ring.
-  const pos=t>=1?{cx:dest.left+dest.width/2,cy:dest.top+dest.height/2,scale:landingScale}:
-    {cx:start.cx+(dest.left+dest.width/2-start.cx)*q,
+  // Both canvases have identical source pixels. At t=1 they align exactly.
+  const pos={cx:start.cx+(dest.left+dest.width/2-start.cx)*q,
      cy:start.cy+(landingY-start.cy)*q,
      scale:start.scale+(landingScale-start.scale)*q};
   flight.style.transform="translate3d("+(pos.cx-BOX.w/2)+"px,"+(pos.cy-BOX.h/2)+"px,0) scale("+pos.scale+")";
@@ -142,11 +141,17 @@ function drawFrame(){
   renderScene(ctx,atlas,sx,sy,cfg.sw,cfg.sh,canvas.width,canvas.height,mode,actual);
   drawn=actual;resizeNeeded=false; canvas.classList.add("ready");canvas.dataset.frame=String(actual);
 }
+let resting=false;
 function update(){
   scheduled=false;
   if(!metrics)return;
   const y=window.scrollY,range=Math.max(1,metrics.sequenceBottom-metrics.sequenceTop-metrics.H);
   const p=reduced.matches?1:clamp((y-metrics.sequenceTop)/range);
+  // The entire collection and product details are native scroll content.
+  // Skip repeated canvas/DOM updates after the landing; resume on reverse scroll.
+  const deep=y>=metrics.collectionTop;
+  if(deep&&resting&&!resizeNeeded)return;
+  resting=deep;
   active=p-lastP||active;lastP=p;
   const motionP=flightReady&&!reduced.matches?clamp(p/.94):p;
   frame=Math.round(motionP*(cfg.n-1));
@@ -163,6 +168,7 @@ function update(){
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 let metrics=null;
 function resize(){
+  resting=false;
   const next=small.matches?"mobile":"desktop";
   if(next!==mode){mode=next;cfg=configs[mode];epoch++;cache.clear();pending.clear();failures.clear();drawn=-1;canvas.classList.remove("ready")}
   const rect=visual.getBoundingClientRect(),sr=sequence.getBoundingClientRect(),dr=target.getBoundingClientRect(),cr=collection.getBoundingClientRect(),y=window.scrollY;
